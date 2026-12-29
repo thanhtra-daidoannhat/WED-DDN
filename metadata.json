@@ -1,0 +1,6 @@
+{
+  "name": "Đại Đoàn Nhất – Giải pháp Nước & Môi trường",
+  "description": "Website Công ty Cổ phần Đại Đoàn Nhất (DDN): giới thiệu dịch vụ xử lý nước thải, khí thải, nước cấp R.O, tư vấn môi trường, hồ sơ năng lực dự án, đặt lịch tư vấn trực tuyến và trang quản trị CMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

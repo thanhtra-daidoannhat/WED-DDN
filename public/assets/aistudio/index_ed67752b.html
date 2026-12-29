@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đại Đoàn Nhất – Mẫu 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cổng thông tin doanh nghiệp ngành nước Việt Nam: thân thiện, nhiều lối tắt, cập nhật tin (tham khảo bố cục Biwase)
+   IDEA   trang chủ của một công ty cấp thoát nước: menu dạng nút bo tròn, banner, tin nổi bật, ô hỗ trợ khách hàng có biểu tượng
+   PICTURE banner bo góc chạy ảnh công trình; bên dưới là lưới ô hỗ trợ với biểu tượng trong vòng tròn màu pastel
+   COLOUR nền trắng và xanh nước rất nhạt có sóng; chữ tiêu đề xanh DDN #034ea2; cam #f39200 nhấn tên viết tắt và nút
+   TYPE   Inter 800 + Inter 400
+   LAYOUT đầu trang 2 tầng (logo + tìm kiếm + hỗ trợ | menu nút bo tròn) · banner · tin tức 7/5 · hỗ trợ khách hàng · sản phẩm dịch vụ · dự án · năng lực · chân trang xanh */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1322);--tint:light-dark(#eef6fd,#0e1b30);--card:light-dark(#fff,#13223a);--ink:light-dark(#0f2a3a,#e6eef8);--mut:light-dark(#566577,#a5b3c6);--b:light-dark(#034ea2,#7ab2ff);--bb:#034ea2;--o:#f39200;--line:light-dark(#dde7f2,#22344f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:root:not([data-lang=en]) .en,[data-lang=en] .vi{display:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,76px);padding-inline:max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);font-weight:800;color:var(--b);text-align:center}
+h2+.sub{text-align:center;color:var(--mut);margin:8px auto 0;max-width:60ch}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+header{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 2px 12px #034ea214;padding:10px max(4vw,16px) 12px}
+.r1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:52px}
+.brand b{display:block;font-weight:800;color:var(--b);font-size:17px;line-height:1.15;max-width:15em}
+.brand b span.o{color:var(--o)}
+.sch{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:0 6px 0 16px;background:var(--card);min-height:42px;width:min(260px,100%)}
+.sch input{border:0;background:none;font:15px Inter,sans-serif;color:var(--ink);flex:1;outline:none;padding:8px 0;width:100%}
+.sch button{border:0;background:none;color:var(--b);cursor:pointer;width:36px;height:36px}
+.pillb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 14px;font:600 14px Inter,sans-serif;background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;position:relative}
+.dd{position:relative}
+.dd .menu{display:none;position:absolute;right:0;top:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:240px;box-shadow:0 10px 30px #0002;z-index:5}
+.dd.on .menu{display:block}
+.menu a{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:14.5px}
+.menu a:hover{background:var(--tint)}
+.menu b{color:var(--b)}
+.lang{display:flex;background:var(--tint);border-radius:999px;padding:3px}
+.lang-btn{border:0;background:none;color:var(--mut);font:700 13px Inter,sans-serif;border-radius:999px;min-height:36px;min-width:42px;cursor:pointer}
+.lang-btn[aria-pressed=true]{background:var(--bb);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end}
+nav a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14.5px;text-decoration:none;background:var(--card)}
+nav a:hover{border-color:var(--b);color:var(--b)}
+nav a.on{background:var(--bb);border-color:var(--bb);color:#fff}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin-top:18px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:12/4.4;min-height:260px;background:var(--bb)}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .t{position:absolute;inset:0;background:linear-gradient(90deg,#022a5ee6 0,#022a5e99 45%,#0000 75%);color:#fff;padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.sl h1,.sl .h{font-size:clamp(24px,3.4vw,44px);font-weight:800;max-width:14em}
+.sl p{max-width:38ch;color:#dbe8fa}
+.sl .h span.o{color:var(--o)}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd9;color:var(--bb);font-size:20px;cursor:pointer;z-index:2}
+.arw.l{left:12px}.arw.r{right:12px}
+.dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff88;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--o);width:26px;border-radius:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--o);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn.ol{background:var(--card);color:var(--b);border:1.5px solid var(--b)}
+.news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;margin-top:22px}
+.big{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.big img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.big div{padding:18px 20px}
+.big h3{font-size:clamp(18px,1.8vw,22px);color:var(--b);text-transform:uppercase;line-height:1.3}
+.big p{color:var(--mut);margin-top:8px;font-size:15px}
+.side{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:14px;display:grid;gap:10px;align-content:start}
+.side .sch{width:100%;border-radius:10px}
+.ni{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-decoration:none}
+.ni img{aspect-ratio:4/3;object-fit:cover;border-radius:10px;width:100%}
+.ni small{color:var(--o);font-weight:700;font-size:12.5px}
+.ni h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--b)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.bz{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s;box-shadow:0 6px 20px #034ea20f}
+.bz:hover{transform:translateY(-4px)}
+.bz .im{position:relative}
+.bz .im>img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.bz .lg{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:8px;padding:4px 8px;display:flex;gap:6px;align-items:center;font:800 13px Inter,sans-serif;color:#034ea2}
+.bz .lg img{width:22px}
+.bz .t{padding:16px 18px 20px}
+.bz h3{font-size:18px;color:var(--b)}
+.bz p{font-size:14.5px;color:var(--mut);margin-top:6px}
+.pj4{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.q4{position:relative;padding-top:10px}
+.q4 p{color:var(--mut);margin:14px 0 22px}
+.q4::after{content:"”";position:absolute;right:0;top:-30px;font:800 140px/1 Georgia,serif;color:color-mix(in srgb,var(--b) 14%,transparent);pointer-events:none}
+.car4{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pc4{flex:0 0 min(300px,80%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--o);border-radius:14px;overflow:hidden}
+.pc4 img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pc4 div{padding:14px 16px}
+.pc4 small{color:var(--o);font-weight:700}
+.pc4 h3{font-size:16px;margin:4px 0 6px;color:var(--b)}
+.pc4 p{font-size:13.5px;color:var(--mut)}
+.cb4{display:flex;gap:8px;margin-top:14px}
+.cb4 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--b);font-size:18px;cursor:pointer}
+.vm4{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.vm4 div{background:var(--card);padding:22px;border-radius:14px;border:1px solid var(--line)}
+.vm4 h3{color:var(--b);font-size:18px;margin-bottom:6px}
+.esg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.esg4 div{background:var(--card);padding:20px;border:1px solid var(--line);border-top:3px solid var(--bb);border-radius:0 0 14px 14px}
+.esg4 b{font-size:34px;font-weight:800;color:var(--b);display:block;line-height:1}
+.esg4 i{font-style:normal;color:var(--mut);font-size:13px}
+.esg4 p{font-size:15px;margin-top:10px}
+.tint{background:var(--tint);background-image:radial-gradient(circle at 10% 20%,#ffffff55 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#ffffff44 0 2px,transparent 3px);background-size:60px 60px,90px 90px}
+.sup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.sp{text-decoration:none;color:inherit;background:var(--card);border-radius:18px;padding:22px 18px;text-align:center;box-shadow:0 6px 20px #034ea20f;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+.ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center}
+.ic svg{width:38px;height:38px}
+.sp h3{font-size:19px}
+.sp ul{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--mut)}
+.sp li::before{content:"- "}
+.sp a{text-decoration:none}
+.prod{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px}
+.pc{flex:0 0 min(280px,78%);scroll-snap-align:start;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;text-align:center}
+.pc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pc div{padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;flex:1}
+.pc h3{text-transform:uppercase;font-size:16.5px}
+.pc p{font-size:14px;color:var(--mut);flex:1}
+.pnav{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.pnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--b);font-size:18px;cursor:pointer}
+.tbl{margin-top:26px;background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--bb);color:#fff;text-align:left;padding:12px 10px;font-weight:700;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--tint) 60%,transparent)}
+td.n{font-weight:800;color:var(--o);white-space:nowrap}
+.cap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.cp{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);text-align:center}
+.cp b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:800;color:var(--b);white-space:nowrap}
+.cp span{font-size:14px;color:var(--mut)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:30px}
+.ab img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.ab .q{font-size:22px;font-weight:800;color:var(--b);margin-bottom:12px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.vals div{background:var(--tint);border-radius:14px;padding:12px;text-align:center}
+.vals b{font-size:22px;color:var(--b);display:block}
+.vals small{color:var(--mut)}
+.cf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+form{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:12px;border:1px solid var(--line)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-msg{font-size:14.5px}
+.form-msg[data-state=ok]{color:#138a4f}.form-msg[data-state=err]{color:#c2321b}
+.ci{display:grid;gap:12px}
+.ci div{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.ci b{color:var(--b);display:block}
+.ci a{color:var(--o);font-weight:700;text-decoration:none;font-size:14px}
+footer{background:linear-gradient(180deg,#034ea2,#022a5e);color:#d6e4f7;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:15px;margin-bottom:8px;text-transform:uppercase}
+footer a{display:block;text-decoration:none;padding:2px 0}
+.copy{border-top:1px solid #ffffff2a;margin-top:24px;padding-top:14px;text-align:center}
+.float{position:fixed;right:16px;bottom:16px;z-index:40;display:grid;gap:10px}
+.float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:800;font-size:12px;box-shadow:0 6px 16px #0003}
+.float .p{background:var(--o)}.float .z{background:#0068ff}
+@media(max-width:900px){.news,.ab,.cf,.pj4{grid-template-columns:1fr}.sup,.cap,.biz,.esg4{grid-template-columns:1fr 1fr}nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}footer .wrap{grid-template-columns:1fr 1fr}.sch.top{order:5;width:100%}}
+@media(max-width:600px){.sup{gap:10px}.sp{padding:16px 10px}.sp ul{display:none}.ic{width:60px;height:60px}.two,.vals{grid-template-columns:1fr 1fr}.vm4,.esg4{grid-template-columns:1fr}.ni{grid-template-columns:96px 1fr}footer .wrap{grid-template-columns:1fr}.brand b{font-size:15px}.arw{display:none}.sl{aspect-ratio:auto;height:300px}.sl .t{background:linear-gradient(0deg,#022a5ef2 10%,#022a5e66)}.hb{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px}.stack td{border:0;padding:2px 0;background:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap r1">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="Logo DDN"><b><span class="vi">CÔNG TY CỔ PHẦN ĐẠI ĐOÀN NHẤT</span><span class="en">DAI DOAN NHAT JOINT STOCK COMPANY</span> <span class="o">(DDN)</span></b></a>
+    <form class="sch top" id="topsch" role="search" style="padding:0 6px 0 16px;border-radius:999px;display:flex;gap:0;background:var(--card)"><input id="tq" data-ph-vi="Từ khóa" data-ph-en="Keyword" aria-label="Tìm kiếm"><button aria-label="Tìm"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+    <div class="dd hb" id="dd"><button class="pillb" id="ddb" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="vi">Hỗ trợ</span><span class="en">Support</span> ▾</button>
+      <div class="menu"><a href="tel:0962638358"><b>0962 638 358</b><br><span class="vi">Hotline kỹ thuật & báo giá</span><span class="en">Technical & sales hotline</span></a><a href="https://zalo.me/0962638358">Zalo: 0962 638 358</a><a href="mailto:info.daidoannhat@gmail.com">info.daidoannhat@gmail.com</a><a href="#support"><span class="vi">Gửi yêu cầu hỗ trợ</span><span class="en">Send a support request</span></a></div></div>
+    <a class="pillb hb" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+    <div class="lang"><button class="lang-btn" data-l="vi">VN</button><button class="lang-btn" data-l="en">EN</button></div>
+  </div>
+  <nav class="wrap" id="mnav">
+    <a href="#welcome"><span class="vi">Giới thiệu</span><span class="en">About</span></a>
+    <a href="#about"><span class="vi">Tầm nhìn – Sứ mệnh</span><span class="en">Vision & mission</span></a>
+    <a href="#services"><span class="vi">Sản phẩm – Dịch vụ</span><span class="en">Products & services</span></a>
+    <a href="#highlights"><span class="vi">Dự án</span><span class="en">Projects</span></a>
+    <a href="#support"><span class="vi">Hỗ trợ khách hàng</span><span class="en">Customer support</span></a>
+    <a href="#contact"><span class="vi">Tuyển dụng – Liên hệ</span><span class="en">Careers & contact</span></a>
+  </nav>
+</header>
+
+<div class="band" style="padding-block:0" id="top"><div class="wrap banner">
+  <div class="slides" id="slides">
+    <div class="sl"><img src="assets/ro1.jpg" alt=""><div class="t"><h1><span class="vi">Giải pháp nước và môi trường <span class="o">trọn gói</span></span><span class="en"><span class="o">Turnkey</span> water and environmental solutions</span></h1><p><span class="vi">Xử lý nước thải, khí thải, nước cấp R.O và tư vấn hồ sơ môi trường.</span><span class="en">Wastewater, emissions, R.O water and environmental permitting.</span></p><a class="btn" href="#contact"><span class="vi">Đăng ký khảo sát</span><span class="en">Book a survey</span> →</a></div></div>
+    <div class="sl"><img src="assets/household.jpg" alt=""><div class="t"><p class="h"><span class="vi">Lọc nước <span class="o">cho gia đình</span></span><span class="en">Water filtration <span class="o">for homes</span></span></p><p><span class="vi">Màng UF, MF, NF, RO; lắp đặt tận nơi, thay lõi định kỳ.</span><span class="en">UF, MF, NF, RO membranes; on-site install and cartridge service.</span></p><a class="btn" href="#services"><span class="vi">Xem chi tiết</span><span class="en">See details</span> →</a></div></div>
+    <div class="sl"><img src="assets/emission2.jpg" alt=""><div class="t"><p class="h"><span class="vi">Đạt chuẩn <span class="o">QCVN 14 · 19 · 40</span></span><span class="en">Meeting <span class="o">QCVN 14 · 19 · 40</span></span></p><p><span class="vi">11 dự án tiêu biểu tại TP.HCM, Bình Dương, Hậu Giang, Gia Lai.</span><span class="en">11 featured projects in HCMC, Binh Duong, Hau Giang and Gia Lai.</span></p><a class="btn" href="#projects"><span class="vi">Xem dự án</span><span class="en">See projects</span> →</a></div></div>
+  </div>
+  <button class="arw l" id="pv" aria-label="Trước">‹</button><button class="arw r" id="nx" aria-label="Sau">›</button>
+  <div class="dots" id="dots"></div>
+</div></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="band" id="welcome"><div class="wrap">
+  <h2 style="text-transform:none"><span class="vi">Chào mừng đến với Công ty Cổ phần Đại Đoàn Nhất</span><span class="en">Welcome to Dai Doan Nhat Joint Stock Company</span></h2>
+  <div class="biz" id="biz"></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn" href="#about"><span class="vi">Về chúng tôi</span><span class="en">About us</span> →</a></div>
+</div></section>
+
+<section class="band tint" id="about"><div class="wrap">
+  <h2 style="text-transform:none"><span class="vi">Phát triển bền vững</span><span class="en">Sustainability</span></h2>
+  <div class="vm4"><div><h3><span class="vi">Tầm nhìn</span><span class="en">Vision</span></h3><p id="vision"></p></div><div><h3><span class="vi">Sứ mệnh</span><span class="en">Mission</span></h3><p id="mission"></p></div></div>
+  <div class="esg4" id="vals"></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2><span class="vi">Sản phẩm – Dịch vụ</span><span class="en">Products & services</span></h2>
+  <div class="prod" id="prod"></div>
+  <div class="pnav"><button id="ppv" aria-label="Trước">‹</button><button id="pnx" aria-label="Sau">›</button></div>
+</div></section>
+
+<section class="band tint" id="highlights"><div class="wrap pj4">
+  <div class="q4">
+    <h2 style="text-align:left;text-transform:none"><span class="vi">11 dự án tiêu biểu. Một cam kết chất lượng.</span><span class="en">11 featured projects. One commitment to quality.</span></h2>
+    <p><span class="vi">Từ trạm xử lý nước thải sinh hoạt 5 m³/ngày đến nâng cấp nhà máy 2.000 m³/ngày đêm cho khu công nghiệp: mọi công trình đều được bàn giao đạt quy chuẩn đầu ra.</span><span class="en">From a 5 m³/day domestic station to a 2,000 m³/day industrial upgrade: every project handed over to discharge standard.</span></p>
+    <a class="btn" href="#contact"><span class="vi">Yêu cầu tư vấn</span><span class="en">Request a consultation</span> →</a>
+    <div class="cb4"><button id="c4l" aria-label="Trước">‹</button><button id="c4r" aria-label="Sau">›</button></div>
+  </div>
+  <div><div class="car4" id="car4"></div><p class="note"><span class="vi">Ảnh minh họa từ hồ sơ năng lực.</span><span class="en">Illustrative photos from the company profile.</span></p></div>
+</div></section>
+
+<section class="band tint" id="projects" style="padding-top:0"><div class="wrap">
+  <h3 style="font-size:20px;color:var(--b)"><span class="vi">Danh sách dự án</span><span class="en">Project list</span></h3>
+  <div class="tbl"><div class="scroll"><table class="stack"><thead><tr><th>#</th><th><span class="vi">Hạng mục</span><span class="en">Scope</span></th><th><span class="vi">Địa điểm</span><span class="en">Location</span></th><th><span class="vi">Chủ đầu tư</span><span class="en">Client</span></th><th><span class="vi">Tiêu chuẩn đầu ra</span><span class="en">Standard</span></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</div></section>
+
+<section class="band" id="support"><div class="wrap">
+  <h2><span class="vi">Hỗ trợ khách hàng</span><span class="en">Customer support</span></h2>
+  <p class="sub"><span class="vi">Chọn nhu cầu, chúng tôi điền sẵn biểu mẫu để bạn gửi nhanh.</span><span class="en">Pick a need and we prefill the form for you.</span></p>
+  <div class="sup" id="sup"></div>
+</div></section>
+
+<section class="band tint" id="contact"><div class="wrap">
+  <h2><span class="vi">Liên hệ – Tuyển dụng</span><span class="en">Contact & careers</span></h2>
+  <div class="cf">
+    <div class="ci" id="ci"></div>
+    <form class="ddn-form" id="form" novalidate>
+      <div class="two"><label><span><span class="vi">Họ tên</span><span class="en">Full name</span> *</span><input id="f-name" name="name" autocomplete="name"></label><label><span><span class="vi">Điện thoại</span><span class="en">Phone</span> *</span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label></div>
+      <label><span><span class="vi">Nhu cầu</span><span class="en">Request</span></span><select id="f-svc" name="svc"></select></label>
+      <label><span><span class="vi">Nội dung</span><span class="en">Message</span></span><textarea id="f-msg" name="msg" rows="4"></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start"><span class="vi">Gửi yêu cầu</span><span class="en">Send</span> →</button>
+      <p class="form-msg" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:40px 20px"><div class="wrap">
+  <div><b style="color:#fff;font-size:16px"><span class="vi">CÔNG TY CỔ PHẦN ĐẠI ĐOÀN NHẤT</span><span class="en">DAI DOAN NHAT JOINT STOCK COMPANY</span></b><p style="margin-top:8px"><span class="vi">Trụ sở: 160/1/28 đường số 11, P. Bình Hưng Hòa, Q. Bình Tân, TP.HCM</span><span class="en">HQ: 160/1/28 Street 11, Binh Hung Hoa, Binh Tan, HCMC</span></p><p><span class="vi">VPĐD: 26C Quốc lộ 13, P. Lái Thiêu, TP.HCM</span><span class="en">Rep. office: 26C National Road 13, Lai Thieu, HCMC</span></p><p>MST: 0318442708 · Hotline: 0962 638 358</p></div>
+  <div><h3><span class="vi">Dịch vụ</span><span class="en">Services</span></h3><div id="fsv"></div></div>
+  <div><h3><span class="vi">Hỗ trợ</span><span class="en">Support</span></h3><a href="#support"><span class="vi">Yêu cầu khảo sát</span><span class="en">Survey request</span></a><a href="#support"><span class="vi">Bảo trì, bảo hành</span><span class="en">Maintenance</span></a><a href="#support"><span class="vi">Thay lõi lọc</span><span class="en">Cartridges</span></a></div>
+  <div><h3><span class="vi">Công ty</span><span class="en">Company</span></h3><a href="#welcome"><span class="vi">Giới thiệu</span><span class="en">About</span></a><a href="#about"><span class="vi">Tầm nhìn – Sứ mệnh</span><span class="en">Vision & mission</span></a><a href="#highlights"><span class="vi">Dự án</span><span class="en">Projects</span></a><a href="#contact"><span class="vi">Tuyển dụng</span><span class="en">Careers</span></a></div>
+</div><div class="wrap copy">© 2026 <span class="vi">Công ty Cổ phần Đại Đoàn Nhất</span><span class="en">Dai Doan Nhat JSC</span></div></footer>
+<div class="float"><a class="z" href="https://zalo.me/0962638358">Zalo</a><a class="p" href="tel:0962638358" aria-label="Gọi">☎</a></div>
+
+<script src="content.js"></script>
+<script>{
+const D=window.DDN,$=id=>document.getElementById(id);
+const IC={survey:'<path d="M9 4h6v3H9zM7 6H5v15h14V6h-2M8 12l2.5 2.5L16 9"/>',quote:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 10"/>',leaf:'<path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16zM4 20l8-8"/>',drop:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9 15a3 3 0 0 0 3 3"/>',chat:'<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>',cal:'<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M8 14h3"/>'};
+const icon=(k,c,bg)=>`<span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span>`;
+const SUP=[{k:"survey",c:"#e0712b",bg:"#fde8d9",t:["Yêu cầu khảo sát","Site survey"],l:[["Khảo sát hiện trạng","Site assessment"],["Lấy mẫu nước thải","Wastewater sampling"]],svc:0},
+ {k:"quote",c:"#3b5bdb",bg:"#e1e7ff",t:["Báo giá","Quotation"],l:[["Hệ thống XLNT","WWTP"],["Thiết bị, vật tư","Equipment"]],svc:0},
+ {k:"wrench",c:"#0c8a6c",bg:"#dcf5ec",t:["Bảo trì – bảo hành","Maintenance"],l:[["Bảo trì định kỳ","Scheduled"],["Sự cố hệ thống","Breakdowns"]],svc:5},
+ {k:"shield",c:"#7048e8",bg:"#ece6ff",t:["Hồ sơ môi trường","Environmental permits"],l:[["ĐTM, giấy phép","EIA, permits"],["Đăng ký môi trường","Registration"]],svc:3},
+ {k:"leaf",c:"#2b8a3e",bg:"#e3f6e6",t:["Xử lý khí thải","Air emission"],l:[["Bụi, SOx, NOx, VOC","Dust, SOx, NOx, VOC"],["Máy phát điện","Generators"]],svc:1},
+ {k:"drop",c:"#1c7ed6",bg:"#dcefff",t:["Lọc nước gia đình","Home filtration"],l:[["Máy lọc R.O","R.O purifiers"],["Thay lõi lọc","Cartridges"]],svc:4},
+ {k:"chat",c:"#d6336c",bg:"#ffe3ec",t:["Tư vấn kỹ thuật","Technical advice"],l:[["Hotline 0962 638 358","Hotline 0962 638 358"],["Zalo","Zalo"]],svc:0},
+ {k:"cal",c:"#e67700",bg:"#fff1d6",t:["Vận hành thuê","Outsourced O&M"],l:[["Vận hành hằng ngày","Daily operation"],["Đào tạo chuyển giao","Training"]],svc:5}];
+$("sup").innerHTML=SUP.map((s,i)=>`<a class="sp" href="#contact" data-i="${i}">${icon(s.k,s.c,s.bg)}<h3>${L(s.t[0],s.t[1])}</h3><ul>${s.l.map(x=>`<li>${L(x[0],x[1])}</li>`).join("")}</ul></a>`).join("");
+$("sup").addEventListener("click",e=>{const a=e.target.closest(".sp");if(!a)return;const s=SUP[+a.dataset.i];$("f-svc").selectedIndex=s.svc;$("f-msg").value=(document.documentElement.dataset.lang==="en"?s.t[1]:s.t[0])+": ";setTimeout(()=>$("f-name").focus({preventScroll:true}),400)});
+/* banner */
+const sl=$("slides"),n=sl.children.length;let cur=0;
+$("dots").innerHTML=Array.from({length:n},(_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join("");
+const mark=i=>{cur=i;[...$("dots").children].forEach((d,k)=>d.setAttribute("aria-current",k===i))};
+const go=i=>{i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth,behavior:"smooth"})};
+sl.addEventListener("scroll",()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur)mark(i)},{passive:true});
+$("pv").onclick=()=>go(cur-1);$("nx").onclick=()=>go(cur+1);$("dots").onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};mark(0);
+let auto=matchMedia("(prefers-reduced-motion:reduce)").matches?0:setInterval(()=>go(cur+1),6000);sl.addEventListener("pointerdown",()=>clearInterval(auto));
+/* chào mừng */
+const BIZ=[{img:"assets/ro1.jpg",t:["Thiết kế & thi công (EPC)","Design & build (EPC)"],d:["Khảo sát, thiết kế, cung cấp thiết bị, thi công lắp đặt hệ thống xử lý nước thải, khí thải, nước cấp R.O.","Survey, design, equipment supply and installation of wastewater, emission and R.O systems."]},
+ {img:"assets/engineer-pump.jpg",t:["Vận hành & bảo trì","Operation & maintenance"],d:["Vận hành, cải tạo, nâng công suất và bảo trì định kỳ; đào tạo chuyển giao công nghệ.","Operation, retrofit, upgrade and scheduled maintenance; technology transfer training."]},
+ {img:"assets/consulting.jpg",t:["Tư vấn môi trường","Environmental consulting"],d:["Lập ĐTM, giấy phép môi trường, đăng ký môi trường, báo cáo công tác bảo vệ môi trường.","EIA, environmental permits, registration and protection reports."]},
+ {img:"assets/household.jpg",t:["Lọc nước & thiết bị","Filtration & equipment"],d:["Lọc nước hộ gia đình, màng UF, MF, NF, RO, bồn lọc, vật tư và linh kiện chính hãng.","Household filtration, UF/MF/NF/RO membranes, tanks, media and genuine parts."]}];
+$("biz").innerHTML=BIZ.map(b=>`<a class="bz" href="#services"><div class="im"><img src="${b.img}" alt=""><span class="lg"><img src="assets/logo.png" alt="">DDN</span></div><div class="t"><h3>${L(b.t[0],b.t[1])}</h3><p>${L(b.d[0],b.d[1])}</p></div></a>`).join("");
+$("topsch").addEventListener("submit",e=>{e.preventDefault();const q=$("tq").value.trim().toLowerCase();document.querySelectorAll("#rows tr").forEach(r=>r.style.display=!q||r.textContent.toLowerCase().includes(q)?"":"none");location.hash="projects"});
+/* dịch vụ */
+$("prod").innerHTML=D.services.map(s=>`<article class="pc"><img src="${s.img}" alt=""><div><h3>${Lo(s)}</h3><p>${s.items.slice(0,3).map(i=>L(i[0],i[1])).join(" · ")}</p><a class="btn ol" href="#contact">${L("Xem chi tiết","See details")} →</a></div></article>`).join("");
+const ps=d=>$("prod").scrollBy({left:d*($("prod").firstElementChild.offsetWidth+18),behavior:"smooth"});$("ppv").onclick=()=>ps(-1);$("pnx").onclick=()=>ps(1);
+$("car4").innerHTML=D.projects.map((p,i)=>`<article class="pc4"><img src="${p.img}" alt=""><div><small>${L("Dự án","Project")} ${String(i+1).padStart(2,"0")}</small><h3>${Lo(p)}</h3><p>${p.loc}<br>${p.client}<br><b>${Ls(p.std)}</b></p></div></article>`).join("");
+const c4=d=>$("car4").scrollBy({left:d*($("car4").firstElementChild.offsetWidth+14),behavior:"smooth"});$("c4l").onclick=()=>c4(-1);$("c4r").onclick=()=>c4(1);
+$("rows").innerHTML=D.projects.map((p,i)=>`<tr><td class="n">${String(i+1).padStart(2,"0")}</td><td>${Lo(p)}</td><td>${p.loc}</td><td>${p.client}</td><td>${Ls(p.std)}</td></tr>`).join("");
+$("vision").innerHTML=Lo(D.vision);$("mission").innerHTML=Lo(D.mission);
+$("vals").innerHTML=D.values.map(v=>`<div><b>${v.vi}</b><i>${v.en}</i><p>${L(v.dvi,v.den)}</p></div>`).join("");
+$("ci").innerHTML=D.offices.map(o=>`<div><b>${Lo(o)}</b><p style="font-size:14.5px">${Lo(o.addr)}</p><a href="${o.map}">${L("Xem bản đồ","View map")} →</a></div>`).join("")+`<div><b>Hotline / Zalo</b><p><a href="tel:0962638358" style="font-size:20px">0962 638 358</a></p><p style="font-size:14.5px">info.daidoannhat@gmail.com</p></div><div><b>${L("Tuyển dụng","Careers")}</b>${D.jobs.map(j=>`<p style="font-size:14.5px">${Lo(j)} · ${j.place}</p>`).join("")}<p class="note" style="margin-top:4px">${L("Vị trí mẫu. Gửi CV qua email.","Sample positions. Send CV by email.")}</p></div>`;
+$("f-svc").innerHTML=D.services.map(s=>`<option>${s.vi} / ${s.en}</option>`).join("");
+$("fsv").innerHTML=D.services.map(s=>`<a href="#services">${Lo(s)}</a>`).join("");
+$("ddb").onclick=()=>{const on=$("dd").classList.toggle("on");$("ddb").setAttribute("aria-expanded",on)};
+document.addEventListener("click",e=>{if(!e.target.closest("#dd"))$("dd").classList.remove("on")});
+{const links=[...document.querySelectorAll("#mnav a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,k)=>l.classList.toggle("on",k===i))}})},{rootMargin:"-45% 0px -50% 0px"});secs.forEach(x=>x&&io.observe(x))}
+ddnInit();
+}</script>
+<style>
+#edfab{position:fixed;left:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#022a5e;color:#fff;font:700 14px Inter,sans-serif;box-shadow:0 8px 24px #0004;cursor:pointer}
+#edfab.show{display:inline-flex}
+#edbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:61;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;background:#022a5e;color:#fff;padding:8px 10px 8px 16px;border-radius:18px;box-shadow:0 10px 30px #0005;font:600 14px Inter,sans-serif;max-width:calc(100vw - 24px)}
+body.edm #edbar{display:flex}body.edm #edfab{display:none}
+#edbar button,.edd button{min-height:40px;padding:0 14px;border-radius:999px;border:0;font:700 14px Inter,sans-serif;cursor:pointer}
+#edbar .x{background:#f39200;color:#fff}#edbar .g{background:#ffffff22;color:#fff}
+body.edm .edt{cursor:text}
+body.edm .edt:hover{outline:2px dashed #f39200;outline-offset:2px}
+body.edm img.edi{cursor:pointer}
+body.edm img.edi:hover{outline:3px solid #f39200;outline-offset:-3px}
+body.edm .edt.chg,body.edm img.edi.chg{outline:2px solid #2b8a3e;outline-offset:2px}
+@media(max-width:600px){#edbar{left:12px;transform:none;max-width:calc(100vw - 96px);font-size:13px;padding:8px 10px;justify-content:flex-start}#edbar button{min-height:36px;padding:0 12px}}
+.edd{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 20px 60px #0006;color:#0d2340;font:15px/1.5 Inter,sans-serif}
+.edd::backdrop{background:#021a3a99}
+.edd form{display:grid;gap:12px;padding:20px;border:0;border-radius:0;background:#fff}
+.edd h3{margin:0;font-size:18px;color:#034ea2}
+.edd label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.edd textarea{font:15px/1.5 Inter,sans-serif;padding:10px 12px;border:1px solid #c9d6e8;border-radius:10px;width:100%;box-sizing:border-box;resize:vertical;background:#f7faff;color:#0d2340}
+.edd .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.edd .pri{background:#034ea2;color:#fff}.edd .sec{background:#e8eef7;color:#034ea2}.edd .red{background:#fde8e8;color:#b42318;margin-right:auto}
+.edd .pv{width:100%;max-height:240px;object-fit:contain;background:#eef3fa;border-radius:12px}
+.edd .hint{font-size:13px;color:#5b6b80;margin:0}
+.edd .st{font-size:14px;margin:0;min-height:1.2em}
+.edd input[type=file]{font:14px Inter,sans-serif}
+</style>
+<button id="edfab" type="button">✎ <span class="vi">Chỉnh sửa trang</span><span class="en">Edit page</span></button>
+<div id="edbar" role="toolbar"><span id="edcount">✎ Bấm vào chữ hoặc ảnh để sửa</span><button class="g" type="button" id="edreset">Khôi phục tất cả</button><button class="x" type="button" id="eddone">Xong</button></div>
+<dialog class="edd" id="edtxt"><form method="dialog">
+  <h3>Sửa nội dung văn bản</h3>
+  <label id="edvl">Tiếng Việt<textarea id="edv" rows="4"></textarea></label>
+  <label id="edel">English<textarea id="ede" rows="4"></textarea></label>
+  <p class="hint">Lưu xong, mọi người mở trang đều thấy nội dung mới.</p>
+  <p class="st" id="edts" aria-live="polite"></p>
+  <div class="row"><button type="button" class="red" id="edtr">Về bản gốc</button><button type="button" class="sec" id="edtc">Hủy</button><button type="button" class="pri" id="edts2">Lưu</button></div>
+</form></dialog>
+<dialog class="edd" id="edimg"><form method="dialog">
+  <h3>Thay ảnh</h3>
+  <img class="pv" id="edip" alt="Ảnh xem trước">
+  <label>Chọn ảnh mới (JPG, PNG, WebP)<input type="file" id="edif" accept="image/*"></label>
+  <p class="hint">Ảnh lớn được tự thu nhỏ về tối đa 1600 px để trang tải nhanh.</p>
+  <p class="st" id="edis" aria-live="polite"></p>
+  <div class="row"><button type="button" class="red" id="edir">Về ảnh gốc</button><button type="button" class="sec" id="edic">Hủy</button><button type="button" class="pri" id="edisv">Lưu ảnh</button></div>
+</form></dialog>
+<dialog class="edd" id="edcf"><form method="dialog">
+  <h3>Khôi phục tất cả?</h3>
+  <p style="margin:0">Mọi chữ và ảnh đã sửa sẽ trở về bản gốc. Ảnh đã tải lên vẫn còn trong kho, có thể chọn lại sau.</p>
+  <div class="row"><button type="button" class="sec" id="edcfn">Hủy</button><button type="button" class="pri" id="edcfy">Khôi phục</button></div>
+</form></dialog>
+<script>(async()=>{
+const COL="edits",$=id=>document.getElementById(id);
+const TXT="h1,h2,h3,h4,h5,p,li,td,th,b,i,small,strong,a,span,label,div,button";
+const keyOf=el=>{const p=[];let n=el;while(n&&n!==document.body&&!n.id){p.unshift([...n.parentElement.children].indexOf(n));n=n.parentElement}return (n&&n.id?n.id:"body")+"_"+p.join("-")};
+const findEl=k=>{const i=k.lastIndexOf("_"),root=k.slice(0,i),path=k.slice(i+1);let n=root==="body"?document.body:document.getElementById(root);if(!n)return null;if(path)for(const x of path.split("-")){n=n&&n.children[+x]}return n||null};
+const zone=el=>!el.closest("#edbar,#edfab,.edd,form#topsch,.lang,.dots,.arw,.pnav,.cb4,.float,select,option,textarea,input,svg,script,style");
+const leaf=el=>el.children.length===0&&el.textContent.trim()!=="";
+// pick the editable text element for a click
+const pick=t=>{let el=t.closest(".vi,.en");if(el&&zone(el)){while(el.parentElement.closest(".vi,.en"))el=el.parentElement.closest(".vi,.en");return el}
+ el=t.closest(TXT);while(el&&!leaf(el)){const c=[...el.children].filter(x=>!x.matches("br,svg,img"));if(el.children.length&&c.length===0)break;el=null}return el&&zone(el)?el:null};
+const partner=el=>{if(!el.matches(".vi,.en"))return null;const want=el.classList.contains("vi")?"en":"vi";for(const s of [el.nextElementSibling,el.previousElementSibling])if(s&&s.classList.contains(want))return s;return null};
+const orig=new Map(),applied=new Map();
+const setTxt=(el,v)=>{if(!orig.has(el))orig.set(el,{h:el.innerHTML});el.textContent=v;el.classList.add("chg")};
+const setImg=(el,url)=>{if(!orig.has(el))orig.set(el,{src:el.getAttribute("src")});el.src=url;el.classList.add("chg")};
+const restore=el=>{const o=orig.get(el);if(!o)return;if("h"in o)el.innerHTML=o.h;else el.setAttribute("src",o.src);el.classList.remove("chg");orig.delete(el)};
+const apply=(k,d)=>{const el=findEl(k);if(!el)return;const prev=applied.get(k);if(prev)prev.forEach(restore);const els=[];
+ if(d.img&&el.tagName==="IMG"){setImg(el,"/_blob/"+d.img);els.push(el)}
+ else if("vi"in d||"en"in d){const p=partner(el);const vi=el.classList.contains("en")?p:el,en=el.classList.contains("en")?el:p;
+  if(vi&&typeof d.vi==="string"){setTxt(vi,d.vi);els.push(vi)}if(en&&typeof d.en==="string"){setTxt(en,d.en);els.push(en)}}
+ else if(typeof d.t==="string"){setTxt(el,d.t);els.push(el)}
+ applied.set(k,els)};
+const unapply=k=>{(applied.get(k)||[]).forEach(restore);applied.delete(k)};
+if(!window.claude)return;const db=await claude.use("db");if(!db)return;
+const col=db.collection(COL);const docs=new Map();
+const cnt=()=>{$("edcount").textContent="✎ Bấm vào chữ hoặc ảnh để sửa · "+docs.size+" mục đã sửa"};
+
+col.onSnapshot(s=>{const seen=new Set();s.docs.forEach(d=>{seen.add(d.id);const v=d.data();if(JSON.stringify(docs.get(d.id))!==JSON.stringify(v)){docs.set(d.id,v);apply(d.id,v)}});
+ [...docs.keys()].forEach(k=>{if(!seen.has(k)){docs.delete(k);unapply(k)}});cnt()},e=>console.warn("edits",e));
+const assets=await claude.use("assets");if(!assets)return; // only Editors and the owner can edit
+const fab=$("edfab");fab.classList.add("show");
+const mark=()=>{document.querySelectorAll(TXT).forEach(e=>{if(zone(e)&&(e.matches(".vi,.en")||leaf(e)))e.classList.add("edt")});document.querySelectorAll("img").forEach(i=>{if(zone(i))i.classList.add("edi")})};
+fab.onclick=()=>{mark();cnt();document.body.classList.add("edm")};
+$("eddone").onclick=()=>document.body.classList.remove("edm");
+let cur=null;
+const origText=el=>{const o=orig.get(el);if(!o)return el.textContent;const t=document.createElement("div");t.innerHTML=o.h;return t.textContent};
+document.addEventListener("click",e=>{if(!document.body.classList.contains("edm"))return;if(e.target.closest("#edbar,.edd"))return;
+ const img=e.target.closest("img");
+ if(img&&zone(img)){e.preventDefault();e.stopPropagation();openImg(img);return}
+ const el=pick(e.target);if(el){e.preventDefault();e.stopPropagation();openTxt(el)}else if(e.target.closest("a,button"))e.preventDefault()},true);
+function openTxt(el){const p=partner(el);const vi=el.classList.contains("en")?p:(el.classList.contains("vi")?el:null),en=el.classList.contains("en")?el:p;
+ const keyEl=vi||el;cur={k:keyOf(keyEl),pair:!!(vi||en)&&el.matches(".vi,.en")};
+ $("edvl").firstChild.textContent=cur.pair?"Tiếng Việt":"Nội dung";$("edel").style.display=cur.pair&&en?"":"none";
+ $("edv").value=cur.pair?(vi?vi.textContent:""):el.textContent;$("ede").value=en?en.textContent:"";
+ $("edtr").style.display=docs.has(cur.k)?"":"none";$("edts").textContent="";$("edtxt").showModal();$("edv").focus()}
+$("edtc").onclick=()=>$("edtxt").close();$("edic").onclick=()=>$("edimg").close();
+let busy=false;
+async function save(k,data,st,dlg){if(busy)return;busy=true;st.textContent="Đang lưu…";
+ try{await col.doc(k).set(data);dlg.close()}catch(err){st.textContent="Chưa lưu được: "+(err&&err.message||err)}finally{busy=false}}
+async function drop(k,st,dlg){if(busy)return;busy=true;st.textContent="Đang khôi phục…";
+ try{await col.doc(k).delete();dlg.close()}catch(err){st.textContent="Chưa khôi phục được: "+(err&&err.message||err)}finally{busy=false}}
+$("edts2").onclick=()=>{const v=$("edv").value.trim(),en=$("ede").value.trim();if(!v){$("edts").textContent="Nội dung không được để trống.";return}
+ save(cur.k,cur.pair?($("edel").style.display===""?{vi:v,en:en||v}:{vi:v}):{t:v},$("edts"),$("edtxt"))};
+$("edtr").onclick=()=>drop(cur.k,$("edts"),$("edtxt"));
+let file=null;
+function openImg(img){cur={k:keyOf(img)};file=null;$("edif").value="";$("edip").src=img.currentSrc||img.src;$("edis").textContent="";$("edir").style.display=docs.has(cur.k)?"":"none";$("edimg").showModal()}
+$("edif").onchange=()=>{file=$("edif").files[0]||null;if(file)$("edip").src=URL.createObjectURL(file)};
+const shrink=f=>new Promise((res)=>{if(/svg|gif/.test(f.type))return res(f);const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));if(s===1&&f.size<1.5e6)return res(f);
+ const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||f),"image/jpeg",.86)};im.onerror=()=>res(f);im.src=URL.createObjectURL(f)});
+$("edisv").onclick=async()=>{if(!file){$("edis").textContent="Hãy chọn một ảnh trước.";return}if(busy)return;
+ $("edis").textContent="Đang tải ảnh lên…";let up;try{up=await assets.upload(await shrink(file))}catch(err){$("edis").textContent="Chưa tải được ảnh: "+(err&&err.message||err);return}
+ save(cur.k,{img:up.id},$("edis"),$("edimg"))};
+$("edir").onclick=()=>drop(cur.k,$("edis"),$("edimg"));
+$("edreset").onclick=()=>{if(docs.size)$("edcf").showModal()};
+$("edcfn").onclick=()=>$("edcf").close();
+$("edcfy").onclick=async()=>{for(const k of [...docs.keys()]){try{await col.doc(k).delete()}catch(e){}}$("edcf").close()};
+})();</script>
+
+</body>
+</html>
