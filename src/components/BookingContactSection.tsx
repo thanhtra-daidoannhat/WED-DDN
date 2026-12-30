@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { ABOUT_CONTENT } from '../data/seedData';
 import { BookingInquiry, BookingMode, Language, ServiceItem, SiteConfig } from '../types/cms';
 
 interface BookingContactSectionProps {
@@ -12,6 +11,27 @@ interface BookingContactSectionProps {
   onCreateBooking: (
     booking: Omit<BookingInquiry, 'id' | 'code' | 'status' | 'adminNote' | 'createdAt'>
   ) => BookingInquiry;
+}
+
+const MODE_LABELS: Record<BookingMode, string> = {
+  onsite: 'Khảo sát tận nơi',
+  online: 'Tư vấn trực tuyến',
+  office: 'Tại văn phòng DDN',
+};
+
+function buildMailto(to: string, b: BookingInquiry): string {
+  const subject = `Yêu cầu tư vấn ${b.code} - ${b.name}`;
+  const body = [
+    `Mã yêu cầu: ${b.code}`,
+    `Họ tên: ${b.name}`,
+    `Điện thoại: ${b.phone}`,
+    `Email: ${b.email || '-'}`,
+    `Nhu cầu: ${b.serviceLabel}`,
+    `Hình thức: ${MODE_LABELS[b.mode]}`,
+    `Ngày hẹn: ${b.preferredDate} (${b.preferredSlot})`,
+    `Nội dung: ${b.message || '-'}`,
+  ].join('\r\n');
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 const TIME_SLOTS = ['08:00 – 09:30', '09:30 – 11:00', '13:30 – 15:00', '15:00 – 16:30'];
@@ -88,6 +108,7 @@ export function BookingContactSection({
       message: message.trim(),
     });
     setReceipt(created);
+    window.location.href = buildMailto(config.email, created);
     setName('');
     setPhone('');
     setEmail('');
@@ -141,13 +162,8 @@ export function BookingContactSection({
               <b className="text-[#034ea2] block text-[15px] mb-1">
                 {lang === 'vi' ? 'Tuyển dụng' : 'Careers'}
               </b>
-              {ABOUT_CONTENT.jobs.map((job) => (
-                <p key={job.vi} className="text-[14.5px] text-[#0f2a3a] py-0.5">
-                  {lang === 'vi' ? job.vi : job.en} · {job.place}
-                </p>
-              ))}
               <p className="text-[13px] text-[#566577] mt-1.5">
-                {lang === 'vi' ? 'Vị trí mẫu. Gửi CV qua email.' : 'Sample positions. Send CV by email.'}
+                {lang === 'vi' ? `Gửi CV về ${config.email}` : `Send your CV to ${config.email}`}
               </p>
             </div>
           </div>
@@ -159,13 +175,19 @@ export function BookingContactSection({
                 <div className="py-6 text-center">
                   <CheckCircle2 className="w-12 h-12 text-[#138a4f] mx-auto mb-3" />
                   <h3 className="font-display font-extrabold text-xl text-[#034ea2]">
-                    {lang === 'vi' ? 'Đã ghi nhận yêu cầu tư vấn!' : 'Consultation request noted!'}
+                    {lang === 'vi' ? 'Còn một bước: bấm Gửi trong email' : 'One more step: press Send in your email'}
                   </h3>
                   <p className="text-sm text-[#566577] mt-1.5 mb-5 max-w-md mx-auto">
                     {lang === 'vi'
-                      ? `Mã hẹn: ${receipt.code}. Yêu cầu đã được lưu vào trang Quản trị. Gọi ngay ${config.phoneDisplay} để được tư vấn nhanh.`
-                      : `Reference: ${receipt.code}. Saved to Admin dashboard. Call ${config.phoneDisplay} for a quick answer.`}
+                      ? `Mã yêu cầu: ${receipt.code}. Email soạn sẵn đã được mở, yêu cầu chỉ đến DDN khi bạn bấm Gửi. Nếu không thấy email, hãy bấm nút bên dưới hoặc gọi ${config.phoneDisplay}.`
+                      : `Reference: ${receipt.code}. A pre-filled email has opened; we only receive your request once you press Send. If it did not open, use the button below or call ${config.phoneDisplay}.`}
                   </p>
+                  <a
+                    href={buildMailto(config.email, receipt)}
+                    className="inline-flex items-center min-h-[44px] px-6 mr-2 mb-2 rounded-full bg-[#034ea2] hover:bg-[#023a7a] text-white font-bold text-sm"
+                  >
+                    {lang === 'vi' ? 'Mở lại email' : 'Open email again'}
+                  </a>
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
