@@ -4,7 +4,7 @@ interface FooterProps {
   lang: Language;
   config: SiteConfig;
   services: ServiceItem[];
-  onOpenAdmin: () => void;
+  onOpenAdmin?: () => void;
 }
 
 export function Footer({ lang, config, services, onOpenAdmin }: FooterProps) {
@@ -66,6 +66,7 @@ export function Footer({ lang, config, services, onOpenAdmin }: FooterProps) {
 
         <div className="lg:col-span-2">
           <h3 className="text-white text-[15px] font-bold uppercase mb-2">
+            {onOpenAdmin ? (
             <button
               type="button"
               onClick={onOpenAdmin}
@@ -73,6 +74,11 @@ export function Footer({ lang, config, services, onOpenAdmin }: FooterProps) {
             >
               {lang === 'vi' ? 'Công ty' : 'Company'}
             </button>
+            ) : lang === 'vi' ? (
+              'Công ty'
+            ) : (
+              'Company'
+            )}
           </h3>
           <div className="grid gap-1">
             <a href="#welcome" className="hover:text-white transition-colors">
