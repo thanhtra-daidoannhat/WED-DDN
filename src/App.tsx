@@ -24,6 +24,10 @@ import {
 } from './lib/storage';
 import { Article, BookingInquiry, Language, Project, SiteConfig } from './types/cms';
 
+// The admin screen has no login and only edits this browser's data, so it is
+// available in AI Studio / local dev only and is left out of the public build.
+const ADMIN_ENABLED = import.meta.env.DEV;
+
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
     try {
@@ -75,6 +79,7 @@ export default function App() {
   }, [view, activeArticle, config, lang]);
 
   useEffect(() => {
+    if (!ADMIN_ENABLED) return;
     const syncHash = () => {
       if (window.location.hash === '#admin') setView('admin');
     };
@@ -166,7 +171,7 @@ export default function App() {
     handleSaveConfig(payload.config);
   };
 
-  if (view === 'admin') {
+  if (import.meta.env.DEV && view === 'admin') {
     return (
       <AdminDashboard
         projects={projects}
@@ -242,7 +247,7 @@ export default function App() {
         lang={lang}
         config={config}
         services={SERVICES_DATA}
-        onOpenAdmin={handleOpenAdmin}
+        onOpenAdmin={ADMIN_ENABLED ? handleOpenAdmin : undefined}
       />
 
       {/* Floating Zalo & Call buttons bottom-right matching Mẫu 7 */}
