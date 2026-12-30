@@ -675,23 +675,4 @@ export const INITIAL_ARTICLES: Article[] = [
   },
 ];
 
-export const INITIAL_BOOKINGS: BookingInquiry[] = [
-  {
-    id: 'bk-sample-1',
-    code: 'DDN-2026-1042',
-    name: 'Nguyễn Văn Minh',
-    phone: '0912345678',
-    email: 'minh.nguyen@example.vn',
-    company: 'Nhà máy Bao bì Nam Việt',
-    serviceId: 'ww',
-    serviceLabel: 'Xử lý nước thải',
-    mode: 'onsite',
-    preferredDate: '2026-12-30',
-    preferredSlot: '09:00 – 10:30',
-    location: 'KCN Tân Bình, TP.HCM',
-    message: 'Cần khảo sát cải tạo hệ thống xử lý nước thải sản xuất công suất khoảng 120 m³/ngày đêm.',
-    status: 'pending',
-    adminNote: '',
-    createdAt: '2026-12-28T03:15:00.000Z',
-  },
-];
+export const INITIAL_BOOKINGS: BookingInquiry[] = [];
